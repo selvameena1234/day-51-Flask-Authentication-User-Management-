@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Instructor Dashboard{% endblock %}
+{% block content %}
+<h2>My Courses</h2>
+<a href="{{ url_for('create_course') }}" class="btn btn-primary mb-3">Create New Course</a>
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ course.title }}</h5>
+                <p class="card-text">{{ course.description }}</p>
+                <h6>Enrolled Students:</h6>
+                <ul>
+                    {% for enrollment in course.enrollments %}
+                        <li>{{ enrollment.student.username }}</li>
+                    {% else %}
+                        <li>No students enrolled yet.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
